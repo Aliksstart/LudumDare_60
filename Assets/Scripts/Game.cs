@@ -13,7 +13,7 @@ public class Game : MonoBehaviour
     [SerializeField]
     private int generation = 2;
     [SerializeField]
-    UIValueFloatConnected watherLevel;
+    UIWaterLevelSimofore watherLevel;
     [Header("Generations")]
     [SerializeField]
     UIValueFloatConnected[] GenerationCommissioningHydroUnit;
@@ -117,6 +117,7 @@ public class Game : MonoBehaviour
         }
         watherLevel.maxValue = 1800;
         watherLevel.value = 1400;
+        watherLevel.minValue = 800;
         ActiiveTask = new()
         {
             Concession = 0.05f,
