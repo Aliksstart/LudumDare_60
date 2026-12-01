@@ -19,9 +19,13 @@ public class UIWaterLevelSimofore : MonoBehaviour
     Color32 RightEnableColor;
     [SerializeField]
     UIValueFloatConnected view;
+    [SerializeField]
+    private AudioPlayer audio;
 
     [SerializeField]
-    public float percent;
+    public float enabledMaxAlarm;
+    [SerializeField]
+    public float enabledMinAlarm;
     public float minValue { get; set; }
     public float maxValue
     {
@@ -56,17 +60,19 @@ public class UIWaterLevelSimofore : MonoBehaviour
     }
     private void Update()
     {
-        if (value < minValue + (minValue * percent))
+        if (value < enabledMinAlarm)
         {
             left.color = LeftEnableColor;
             central.color = CentralDissabledColor;
             right.color = RightDissabledColor;
+            audio.OneShot("headweather_low");
         }
-        else if (value > maxValue - (maxValue * percent))
+        else if (value > enabledMaxAlarm)
         {
             right.color = RightEnableColor;
             left.color = LeftDissabledColor;
             central.color = CentralDissabledColor;
+            audio.OneShot("headweather_hight");
         }
         else
         {
