@@ -48,4 +48,8 @@ public class AudioPlayer : MonoBehaviour
             }
         }
     }
+    public void Click(string name)
+    {
+        PlaySound(name);
+    }
 }
